@@ -1,6 +1,15 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\SapaController;
+
+Route::get('/sapa', [SapaController::class, 'index']);
+
+use App\Http\Controllers\MahasiswaController;
+
+Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
 
 Route::get('/', function () {
     return view('pages.beranda');
@@ -17,16 +26,30 @@ Route ::get('/about', function () {
 
 Route::view('contact', 'pages.contact');
 
-Route::get('/product', function () {
-    $produk = [
-        ['nama' => 'Mark',           'stok' => 10, 'harga' => 12000],
-        ['nama' => 'Jacob',          'stok' => 19, 'harga' => 19000],
-        ['nama' => 'Larry the Bird', 'stok' => 4,  'harga' => 5000],
-        ['nama' => 'Nitro',          'stok' => 8,  'harga' => 9000000],
-    ];
- 
-    return view('pages.product', ['produk' => $produk]);
-});
+// satu controller bisa memiliki beberapa method (perintah)
+
+//untuk menampilkan data dari database
+Route::get('/product', [ProductController::class, 'index']); 
+
+//menampilkan halaman form insert data
+Route::get('/product/addProduct', [ProductController::class, 'addProduct']); 
+
+//memasukan data dari form yang diisikan ke dalam database 
+Route::post('/product', [ProductController::class, 'store']);
+
+// menampilkan detail data produk berdasarkan id tertentu
+Route::get('/product/{id}', [ProductController::class, 'show']);
+
+// menampilkan halaman form untuk merubah data
+Route::get('/product/{id}/edit', [ProductController::class, 'edit']);
+// menyimpan data yang sudah dirubah pada form edit data
+Route::put('/product/{id}', [ProductController::class, 'update']);
+
+// menghapus data berdasarkan id yang kita pilih
+Route::delete('/product/{id}', [ProductController::class, 'destroy']);
+
+// membuat routing menggunakan resource controller untuk kategori produk (dibuat pada B.3)
+Route::resource('/category', CategoryController::class);
 
 Route::get('/latihan', function () {
     $matakuliah = ['Pemrograman Web', 'Basis Data', 'UI/UX'];
